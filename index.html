@@ -1,184 +1,84 @@
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#171513">
-  <meta name="description" content="Feli & Amigos Barber Shop — barbearia contemporânea, cortes masculinos, barba e cuidado pessoal. Marcações pelo WhatsApp.">
-  <title>Feli & Amigos Barber Shop | Estilo e cuidado masculino</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root{--teal:#009688;--teal-dark:#00796b;--ink:#171b1b;--muted:#686f70;--pale:#efefef;--white:#fff;--shadow:0 12px 32px rgba(0,0,0,.12)}
-    *{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth;scroll-padding-top:24px}
-    body{font-family:Poppins,Arial,sans-serif;color:var(--ink);line-height:1.65;background:#fff}
-    a{color:inherit;text-decoration:none}
-    img{display:block;max-width:100%}
-    .container{width:min(1120px,88%);margin:auto}
-    .section{padding:76px 0}
-    .title-text{text-align:center;padding-bottom:58px}
-    .title-text .eyebrow{display:inline-block;color:var(--teal);font-size:18px;font-weight:700;position:relative;z-index:1}
-    .title-text .eyebrow:after{content:"";position:absolute;width:48px;height:34px;left:0;top:-12px;z-index:-1;background:linear-gradient(#019587,#fff);transform:rotate(10deg);border-radius:28px 0 28px 0;opacity:.8}
-    .title-text h2{font-size:clamp(30px,4vw,48px);line-height:1.2;margin-top:8px;font-weight:700}
-    .title-text>p:last-child{max-width:620px;margin:12px auto 0;color:var(--muted);font-size:14px}
-    #header{height:100vh;min-height:620px;position:relative;background:linear-gradient(115deg,rgba(0,0,0,.72),rgba(0,150,136,.45)),url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=2000&q=85') center/cover no-repeat;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center}
-    .logo{width:120px;position:absolute;top:34px;left:7%;filter:drop-shadow(0 4px 12px rgba(0,0,0,.35))}
-    .banner-text{padding:80px 20px 30px;max-width:900px}
-    .banner-text .eyebrow{font-size:13px;text-transform:uppercase;letter-spacing:4px;font-weight:600;color:#d8fff9}
-    .banner-text h1{font:clamp(64px,11vw,130px)/1.1 'Kaushan Script',cursive;text-shadow:0 5px 24px rgba(0,0,0,.3);margin:12px 0}
-    .banner-text p{font-size:clamp(15px,2vw,20px);font-style:italic;letter-spacing:.5px}
-    .banner-btn{margin:42px auto 0;display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
-    .banner-btn a{min-width:155px;padding:12px 18px;border:1px solid #fff;position:relative;isolation:isolate;overflow:hidden;transition:.35s;font-size:13px}
-    .banner-btn a:before{content:"";position:absolute;inset:0 auto 0 0;width:0;background:#fff;z-index:-1;transition:.35s}
-    .banner-btn a:hover:before{width:100%}.banner-btn a:hover{color:#111}
-    .hero-note{margin-top:35px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#e2eeec}
-    #sideNav{width:250px;height:100vh;position:fixed;right:-260px;top:0;background:var(--teal);z-index:30;transition:.4s;padding-top:85px;box-shadow:-10px 0 30px rgba(0,0,0,.15)}
-    #sideNav.open{right:0}
-    #sideNav ul{list-style:none}
-    #sideNav li{margin:0 22px;border-bottom:1px solid rgba(255,255,255,.18)}
-    #sideNav a{display:block;color:#fff;padding:17px 5px;font-size:14px;font-weight:500;letter-spacing:1px}
-    #sideNav a:hover{padding-left:13px;color:#e0fffa}
-    #menuBtn{width:52px;height:52px;background:var(--teal);position:fixed;top:22px;right:28px;border-radius:3px;z-index:40;display:grid;place-items:center;cursor:pointer;box-shadow:0 5px 18px rgba(0,0,0,.18);border:0}
-    #menuBtn img{width:22px;height:22px;object-fit:contain}
-    .feature-box{width:86%;margin:auto;display:flex;flex-wrap:wrap;align-items:center;gap:35px}
-    .features{flex:1 1 440px}
-    .features h3{text-align:left;margin:0 0 12px;font-weight:500;color:var(--teal);font-size:21px}
-    .features-desc{display:flex;align-items:center;margin-bottom:27px;gap:17px}
-    .features-icon{width:52px;height:52px;flex:0 0 52px;border:1px solid var(--teal);border-radius:8px;color:var(--teal);display:grid;place-items:center;font-size:25px}
-    .features-text p{font-size:14px;color:var(--muted)}
-    .features-img{flex:1 1 350px;margin:auto}
-    .features-img img{width:100%;height:430px;object-fit:cover;border-radius:10px;box-shadow:var(--shadow)}
-    #service{background:var(--pale)}
-    .service-box{width:86%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:auto}
-    .single-service{min-height:300px;position:relative;border-radius:8px;overflow:hidden;color:#fff;box-shadow:var(--shadow);background:#222}
-    .single-service>img{width:100%;height:100%;min-height:300px;object-fit:cover;transition:transform .5s}
-    .single-service:hover>img{transform:scale(1.06)}
-    .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,150,136,.94));opacity:0;transition:.45s}
-    .service-desc{width:82%;position:absolute;left:50%;bottom:12%;transform:translate(-50%,18px);opacity:0;text-align:center;transition:.45s}
-    .single-service:hover .overlay,.single-service:focus-within .overlay{opacity:1}
-    .single-service:hover .service-desc,.single-service:focus-within .service-desc{opacity:1;transform:translate(-50%,0)}
-    .service-desc h3{font-size:24px;font-weight:600}
-    .service-desc hr{width:58%;height:2px;border:0;background:#fff;margin:12px auto}
-    .service-desc p{font-size:13px}
-    .service-desc strong{display:block;margin-top:9px;color:#fff;font-size:15px}
-    .testimonial-row{width:86%;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-    .testimonial-col{padding:22px 18px 24px;border-radius:6px;box-shadow:0 10px 24px rgba(0,150,136,.10);border-left:3px solid var(--teal);transition:transform .35s}
-    .testimonial-col:hover{transform:translateY(-7px)}
-    .testimonial-col>p{font-size:13px;color:#50595a}
-    .user{display:flex;align-items:center;margin-bottom:16px;gap:13px}
-    .user img{width:48px;height:48px;border-radius:50%;object-fit:cover}
-    .user-info h4{font-size:13px;line-height:1.4}
-    .user-info small{font-size:11px;color:var(--teal)}
-    .testimonial-note{text-align:center;color:#899091;font-size:11px;margin-top:20px}
-    #footer{background:var(--pale);padding-bottom:35px}
-    .footer-row{width:86%;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:40px}
-    .footer-col h3{font-size:22px;margin-bottom:18px}
-    .footer-col p{font-size:13px;color:#50595a;margin:10px 0}
-    .footer-col p span{display:inline-block;min-width:115px;font-weight:600;color:#303738}
-    .footer-col a:hover{color:var(--teal)}
-    .footer-bottom{border-top:1px solid #d7dddd;margin:42px auto 0;padding-top:22px;width:86%;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:11px;color:#747c7d}
-    .footer-bottom strong{color:var(--teal)}
-    .whatsapp-float{position:fixed;bottom:22px;right:22px;z-index:25;background:#25d366;color:#fff;padding:12px 18px;border-radius:40px;font-size:12px;font-weight:700;box-shadow:0 5px 18px rgba(0,0,0,.2)}
-    .whatsapp-float:hover{background:#1eae54}
-    @media(max-width:800px){.logo{width:100px;top:25px;left:6%}.feature-box{width:88%}.features-img img{height:360px}.service-box{width:88%}.testimonial-row{width:88%;grid-template-columns:1fr 1fr}.footer-row{width:88%}}
-    @media(max-width:560px){#header{min-height:590px;background-position:58% center}.banner-text{padding-top:95px}.banner-text h1{font-size:62px}.banner-btn{margin-top:30px;gap:10px}.banner-btn a{min-width:135px}.logo{width:82px;top:20px;left:6%}#menuBtn{top:18px;right:18px;width:48px;height:48px}.section{padding:60px 0}.title-text{padding-bottom:38px}.title-text h2{font-size:32px}.feature-box{width:88%;gap:20px}.features{flex-basis:100%}.features-img{flex-basis:100%}.features-img img{height:320px}.service-box{grid-template-columns:1fr;width:88%}.single-service{min-height:275px}.single-service>img{min-height:275px}.overlay{opacity:1;background:linear-gradient(180deg,rgba(0,0,0,.03),rgba(0,150,136,.82))}.service-desc{opacity:1;transform:translate(-50%,0);bottom:9%}.service-desc p{font-size:12px}.testimonial-row{grid-template-columns:1fr;width:88%}.footer-row{grid-template-columns:1fr;gap:25px;width:88%}.footer-bottom{width:88%;margin-top:30px}.whatsapp-float{right:14px;bottom:14px;padding:11px 15px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#009688">
+<meta name="description" content="Feli & Amigos Barber Shop — cortes masculinos, barba, tabela de preços e marcações directas pelo WhatsApp.">
+<title>Feli & Amigos Barber Shop | Barbearia em Portugal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#009688;--teal-dark:#00796b;--ink:#171b1b;--muted:#687172;--pale:#f0f2f1;--white:#fff;--shadow:0 12px 32px rgba(0,0,0,.12)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:25px}body{font-family:Poppins,Arial,sans-serif;color:var(--ink);line-height:1.65;background:#fff}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}.container{width:min(1120px,88%);margin:auto}.section{padding:76px 0}.title-text{text-align:center;padding-bottom:48px}.eyebrow{display:inline-block;color:var(--teal);font-size:17px;font-weight:700;position:relative;z-index:1}.title-text .eyebrow:after{content:"";position:absolute;width:48px;height:34px;left:0;top:-12px;z-index:-1;background:linear-gradient(#019587,#fff);transform:rotate(10deg);border-radius:28px 0 28px 0;opacity:.8}.title-text h2{font-size:clamp(30px,4vw,46px);line-height:1.2;margin-top:8px}.title-text>p:last-child{max-width:680px;margin:12px auto 0;color:var(--muted);font-size:14px}
+#header{min-height:680px;height:100vh;position:relative;background:linear-gradient(115deg,rgba(0,0,0,.74),rgba(0,150,136,.46)),url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=2000&q=85') center/cover no-repeat;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center}.logo{width:105px;position:absolute;top:30px;left:7%;font:30px 'Kaushan Script';color:#fff;border:2px solid rgba(255,255,255,.8);border-radius:50%;height:105px;display:grid;place-items:center}.banner-text{padding:80px 20px 30px;max-width:900px}.banner-text .eyebrow{font-size:13px;text-transform:uppercase;letter-spacing:4px;color:#d8fff9}.banner-text h1{font:clamp(64px,11vw,126px)/1.1 'Kaushan Script',cursive;text-shadow:0 5px 24px #0005;margin:12px 0}.banner-text p{font-size:clamp(15px,2vw,20px);font-style:italic}.banner-btn{margin:38px auto 0;display:flex;justify-content:center;gap:15px;flex-wrap:wrap}.banner-btn a,.outline-btn{min-width:155px;padding:12px 18px;border:1px solid #fff;transition:.3s;font-size:13px}.banner-btn a:hover{background:#fff;color:#111}.hero-note{margin-top:30px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#e2eeec}
+#sideNav{width:260px;height:100vh;position:fixed;right:-270px;top:0;background:var(--teal);z-index:30;transition:.4s;padding-top:85px;box-shadow:-10px 0 30px #0002}#sideNav.open{right:0}#sideNav ul{list-style:none}#sideNav li{margin:0 22px;border-bottom:1px solid #ffffff30}#sideNav a{display:block;color:#fff;padding:15px 5px;font-size:13px;font-weight:500;letter-spacing:.7px}#sideNav a:hover{padding-left:13px}#menuBtn{width:52px;height:52px;background:var(--teal);position:fixed;top:22px;right:28px;border-radius:3px;z-index:40;display:grid;place-items:center;cursor:pointer;box-shadow:0 5px 18px #0003;border:0;color:#fff;font-size:25px}
+.feature-box{width:86%;margin:auto;display:flex;flex-wrap:wrap;align-items:center;gap:35px}.features{flex:1 1 440px}.features h3{margin:0 0 9px;font-weight:600;color:var(--teal);font-size:20px}.features-desc{display:flex;align-items:center;margin-bottom:23px;gap:17px}.features-icon{width:50px;height:50px;flex:0 0 50px;border:1px solid var(--teal);border-radius:8px;color:var(--teal);display:grid;place-items:center;font-size:23px}.features-text p{font-size:13px;color:var(--muted)}.features-img{flex:1 1 350px}.features-img img{width:100%;height:420px;object-fit:cover;border-radius:10px;box-shadow:var(--shadow)}
+#service,#prices,#gallery{background:var(--pale)}.service-box{width:86%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:auto}.single-service{min-height:290px;position:relative;border-radius:8px;overflow:hidden;color:#fff;box-shadow:var(--shadow);background:#222}.single-service>img{width:100%;height:100%;min-height:290px;object-fit:cover;transition:transform .5s}.single-service:hover>img{transform:scale(1.06)}.overlay{position:absolute;inset:0;background:linear-gradient(180deg,#0001,#009688ed);opacity:0;transition:.4s}.service-desc{width:82%;position:absolute;left:50%;bottom:12%;transform:translate(-50%,18px);opacity:0;text-align:center;transition:.4s}.single-service:hover .overlay,.single-service:focus-within .overlay{opacity:1}.single-service:hover .service-desc,.single-service:focus-within .service-desc{opacity:1;transform:translate(-50%,0)}.service-desc h3{font-size:23px}.service-desc hr{width:58%;height:2px;border:0;background:#fff;margin:10px auto}.service-desc p{font-size:13px}
+.price-grid{width:86%;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.price-card{background:#fff;padding:23px 21px;border-radius:8px;box-shadow:0 8px 24px #0000000c;border-top:3px solid var(--teal)}.price-card h3{font-size:17px;margin-bottom:5px}.price-card p{font-size:12px;color:var(--muted);min-height:42px}.price-line{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #e8eceb;margin-top:12px;padding-top:12px;font-size:13px}.price-line strong{color:var(--teal-dark);white-space:nowrap}.price-note{text-align:center;color:#727c7b;font-size:11px;margin:20px auto 0;width:86%}
+.gallery-grid{width:86%;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.gallery-grid a{display:block;overflow:hidden;border-radius:7px;background:#ddd}.gallery-grid img{width:100%;height:230px;object-fit:cover;transition:transform .4s}.gallery-grid a:hover img{transform:scale(1.07)}
+.testimonial-row{width:86%;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.testimonial-col{padding:22px 18px;border-radius:6px;box-shadow:0 10px 24px #00968818;border-left:3px solid var(--teal);background:#fff}.testimonial-col>p{font-size:13px;color:#50595a}.user{display:flex;align-items:center;margin-bottom:14px;gap:13px}.user img{width:46px;height:46px;border-radius:50%;object-fit:cover}.user-info h4{font-size:13px}.user-info small{font-size:11px;color:var(--teal)}.testimonial-note{text-align:center;color:#899091;font-size:11px;margin-top:20px}
+#location{background:#fff}.location-row{width:86%;margin:auto;display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:stretch}.contact-panel{background:var(--pale);padding:26px;border-radius:8px}.contact-panel h3{font-size:21px;margin-bottom:13px}.contact-panel p{font-size:13px;color:#596263;margin:12px 0}.contact-panel strong{color:#202828}.contact-panel .cta{display:inline-block;margin-top:13px;background:var(--teal);color:#fff;padding:12px 18px;border-radius:4px;font-size:13px;font-weight:600}.map-frame{width:100%;min-height:330px;border:0;border-radius:8px;box-shadow:var(--shadow)}
+#footer{background:var(--pale);padding:65px 0 30px}.footer-row{width:86%;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:35px}.footer-col h3{font-size:20px;margin-bottom:14px}.footer-col p{font-size:13px;color:#50595a;margin:9px 0}.footer-col a:hover{color:var(--teal)}.socials{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}.socials a{border:1px solid var(--teal);color:var(--teal);padding:7px 12px;border-radius:3px;font-size:12px}.footer-bottom{border-top:1px solid #d7dddd;margin:35px auto 0;padding-top:20px;width:86%;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:11px;color:#747c7d}.footer-bottom strong{color:var(--teal)}.whatsapp-float{position:fixed;bottom:22px;right:22px;z-index:25;background:#25d366;color:#fff;padding:12px 18px;border-radius:40px;font-size:12px;font-weight:700;box-shadow:0 5px 18px #0003}.whatsapp-float:hover{background:#1eae54}.demo-banner{background:#fff7df;color:#69501a;text-align:center;padding:8px 14px;font-size:11px}
+@media(max-width:800px){.gallery-grid{grid-template-columns:repeat(2,1fr)}.gallery-grid img{height:210px}.testimonial-row{grid-template-columns:1fr 1fr}.price-grid{grid-template-columns:repeat(2,1fr)}.location-row{grid-template-columns:1fr}.features-img img{height:360px}}
+@media(max-width:560px){#header{min-height:590px;background-position:58% center}.banner-text h1{font-size:62px}.banner-btn{margin-top:28px;gap:10px}.banner-btn a{min-width:135px}.logo{width:75px;height:75px;top:18px;left:6%;font-size:23px}#menuBtn{top:17px;right:17px;width:47px;height:47px}.section{padding:58px 0}.title-text{padding-bottom:35px}.title-text h2{font-size:31px}.feature-box{width:88%;gap:18px}.features{flex-basis:100%}.features-img{flex-basis:100%}.features-img img{height:310px}.service-box{grid-template-columns:1fr;width:88%}.single-service,.single-service>img{min-height:265px}.overlay{opacity:1;background:linear-gradient(180deg,#0001,#009688d9)}.service-desc{opacity:1;transform:translate(-50%,0);bottom:8%}.service-desc p{font-size:12px}.price-grid{grid-template-columns:1fr;width:88%}.price-card p{min-height:0}.gallery-grid{width:88%;gap:9px}.gallery-grid img{height:155px}.testimonial-row{grid-template-columns:1fr;width:88%}.location-row,.footer-row{width:88%}.map-frame{min-height:280px}.footer-row{grid-template-columns:1fr;gap:20px}.footer-bottom{width:88%;margin-top:27px}.whatsapp-float{right:13px;bottom:13px;padding:11px 15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
 </head>
 <body>
-  <header id="header">
-    <a href="#header" aria-label="Feli e Amigos Barber Shop - início"><img src="https://i.postimg.cc/GmjwzYTy/logo.png" alt="Feli e Amigos Barber Shop" class="logo"></a>
-    <div class="banner-text">
-      <span class="eyebrow">Barbearia masculina · Portugal</span>
-      <h1>Feli & Amigos</h1>
-      <p>O teu estilo, a nossa assinatura.</p>
-      <div class="banner-btn">
-        <a href="#service">Ver serviços</a>
-        <a href="#feature">Conhecer o espaço</a>
-      </div>
-      <div class="hero-note">Cortes · Barba · Cuidado pessoal · Atendimento personalizado</div>
-    </div>
-  </header>
-
-  <aside id="sideNav" aria-label="Menu principal">
-    <nav><ul>
-      <li><a href="#header">INÍCIO</a></li>
-      <li><a href="#feature">PORQUÊ ESCOLHER-NOS</a></li>
-      <li><a href="#service">SERVIÇOS</a></li>
-      <li><a href="#testimonial">TESTEMUNHOS</a></li>
-      <li><a href="#footer">CONTACTOS</a></li>
-    </ul></nav>
-  </aside>
-  <button id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false"><img class="menu-icon" src="https://i.postimg.cc/43F0F1fm/menu.png" alt=""></button>
-
-  <main>
-    <section id="feature" class="section">
-      <div class="title-text"><p class="eyebrow">A nossa diferença</p><h2>A experiência Feli & Amigos</h2><p>Um bom corte começa com atenção ao detalhe e termina num visual à tua medida.</p></div>
-      <div class="feature-box">
-        <div class="features">
-          <h3>Atendimento personalizado</h3>
-          <div class="features-desc"><div class="features-icon" aria-hidden="true">✂</div><div class="features-text"><p>Escutamos as tuas preferências e aconselhamos o corte que melhor combina contigo.</p></div></div>
-          <h3>Marcações simples</h3>
-          <div class="features-desc"><div class="features-icon" aria-hidden="true">✓</div><div class="features-text"><p>Marcações simples e rápidas. Contacta-nos para consultar a disponibilidade e escolher o teu horário.</p></div></div>
-          <h3>Qualidade e cuidado</h3>
-          <div class="features-desc"><div class="features-icon" aria-hidden="true">★</div><div class="features-text"><p>Damos prioridade à higiene, à precisão dos acabamentos e ao conforto de cada cliente.</p></div></div>
-        </div>
-        <div class="features-img"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1000&q=85" alt="Barbeiro a cuidar do corte de um cliente" loading="lazy"></div>
-      </div>
-    </section>
-
-    <section id="service" class="section">
-      <div class="title-text"><p class="eyebrow">Os nossos serviços</p><h2>O cuidado que combina contigo</h2><p>Descobre os serviços disponíveis. No telemóvel, toda a informação fica visível.</p></div>
-      <div class="service-box">
-        <article class="single-service"><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=1000&q=85" alt="Corte tradicional masculino" loading="lazy"><div class="overlay"></div><div class="service-desc"><h3>Corte tradicional</h3><hr><p>Um corte intemporal, cuidado e adaptado ao teu estilo.</p><strong>Preço sob consulta</strong></div></article>
-        <article class="single-service"><img src="https://images.unsplash.com/photo-1622296089863-eb7fc530daa8?auto=format&fit=crop&w=1000&q=85" alt="Aparar e desenhar barba" loading="lazy"><div class="overlay"></div><div class="service-desc"><h3>Barba</h3><hr><p>Aparar, definir e aperfeiçoar a barba com precisão.</p><strong>Preço sob consulta</strong></div></article>
-        <article class="single-service"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1000&q=85" alt="Penteado e styling masculino" loading="lazy"><div class="overlay"></div><div class="service-desc"><h3>Degradê / Fade</h3><hr><p>Degradê preciso, transições suaves e acabamento moderno.</p><strong>Preço sob consulta</strong></div></article>
-        <article class="single-service"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1000&q=85" alt="Lavagem e cuidado capilar" loading="lazy"><div class="overlay"></div><div class="service-desc"><h3>Corte + Barba</h3><hr><p>O equilíbrio entre um corte cuidado e uma barba bem definida.</p><strong>Preço sob consulta</strong></div></article>
-      </div>
-      <p style="text-align:center;color:#747c7d;font-size:11px;margin:22px auto 0;width:86%">Serviços e valores a confirmar pela barbearia.</p>
-    </section>
-
-    <section id="testimonial" class="section">
-      <div class="title-text"><p class="eyebrow">A experiência</p><h2>O que os clientes valorizam</h2><p>Um atendimento cuidado faz parte de um bom resultado.</p></div>
-      <div class="testimonial-row">
-        <article class="testimonial-col"><div class="user"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&q=80" alt="" loading="lazy"><div class="user-info"><h4>Atendimento cuidado</h4><small>Experiência do cliente</small></div></div><p>Um bom profissional escuta o cliente, respeita a preferência e dedica atenção aos detalhes do corte.</p></article>
-        <article class="testimonial-col"><div class="user"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=160&q=80" alt="" loading="lazy"><div class="user-info"><h4>Estilo personalizado</h4><small>Experiência do cliente</small></div></div><p>O resultado deve combinar com a personalidade de cada pessoa, sem perder o conforto e a naturalidade.</p></article>
-        <article class="testimonial-col"><div class="user"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80" alt="" loading="lazy"><div class="user-info"><h4>Precisão no acabamento</h4><small>Experiência do cliente</small></div></div><p>São os pequenos detalhes, a higiene e o cuidado durante o serviço que tornam a experiência melhor.</p></article>
-      </div>
-      <p class="testimonial-note">Conteúdo demonstrativo — substituir por avaliações reais e autorizadas da barbearia.</p>
-    </section>
-  </main>
-
-  <footer id="footer">
-    <div class="title-text"><p class="eyebrow">Encontra-nos</p><h2>Visita a barbearia</h2><p>Consulta os horários e fala connosco para marcar o teu próximo serviço.</p></div>
-    <div class="footer-row">
-      <div class="footer-col"><h3>Horário de funcionamento</h3><p><span>Segunda – Sexta</span>09h00 – 19h00</p><p><span>Sábado</span>09h00 – 18h00</p><p><span>Domingo</span>Encerrado</p></div>
-      <div class="footer-col"><h3>Contactos</h3><p><span>WhatsApp</span><a href="https://wa.me/244948138785" target="_blank" rel="noopener">+244 948 138 785</a></p><p><span>Localização</span>Portugal — cidade e morada a confirmar</p><p><span>Redes sociais</span>Instagram · Facebook</p><p><a href="https://wa.me/244948138785?text=Ol%C3%A1%2C%20pretendo%20consultar%20os%20hor%C3%A1rios%20e%20marcar%20um%20servi%C3%A7o." target="_blank" rel="noopener"><strong>Enviar mensagem pelo WhatsApp →</strong></a></p></div>
-    </div>
-    <div class="footer-bottom"><span>© <span id="year"></span> Feli & Amigos Barber Shop. Todos os direitos reservados.</span><span>Website demonstrativo · <strong>Fely e Amigos | Soluções Digitais</strong></span></div>
-  </footer>
-
-  <a class="whatsapp-float" href="https://wa.me/244948138785?text=Ol%C3%A1%2C%20quero%20marcar%20um%20servi%C3%A7o%20na%20Feli%20%26%20Amigos%20Barber%20Shop." target="_blank" rel="noopener" aria-label="Marcar pelo WhatsApp">WhatsApp</a>
-
-  <script>
-    const menuButton=document.getElementById('menuBtn');
-    const sideNav=document.getElementById('sideNav');
-    const menuIcon=document.querySelector('.menu-icon');
-    const menuImage='https://i.postimg.cc/43F0F1fm/menu.png';
-    const closeImage='https://i.postimg.cc/jdbRXR3B/close.png';
-    function toggleMenu(forceClose=false){
-      const open=forceClose?false:!sideNav.classList.contains('open');
-      sideNav.classList.toggle('open',open);
-      menuButton.setAttribute('aria-expanded',String(open));
-      menuButton.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');
-      menuIcon.src=open?closeImage:menuImage;
-    }
-    menuButton.addEventListener('click',()=>toggleMenu());
-    sideNav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>toggleMenu(true)));
-    document.addEventListener('keydown',event=>{if(event.key==='Escape')toggleMenu(true)});
-    document.getElementById('year').textContent=new Date().getFullYear();
-  </script>
-</body>
-</html>
+<div class="demo-banner">Demonstração comercial — nome, contactos, preços, horários, morada e redes sociais são fictícios e devem ser personalizados.</div>
+<header id="header">
+<a href="#header" aria-label="Feli e Amigos Barber Shop - início"><span class="logo">F&A</span></a>
+<div class="banner-text"><span class="eyebrow">Barbearia masculina · Portugal</span><h1>Feli & Amigos</h1><p>O teu estilo, a nossa assinatura.</p><div class="banner-btn"><a href="#service">Ver serviços</a><a href="#prices">Consultar preços</a><a href="#location">Marcar visita</a></div><div class="hero-note">Cortes · Barba · Cuidado pessoal · Atendimento personalizado</div></div>
+</header>
+<aside id="sideNav" aria-label="Menu principal"><nav><ul>
+<li><a href="#header">INÍCIO</a></li><li><a href="#feature">PORQUÊ ESCOLHER-NOS</a></li><li><a href="#service">SERVIÇOS</a></li><li><a href="#prices">PREÇOS</a></li><li><a href="#gallery">GALERIA</a></li><li><a href="#testimonial">TESTEMUNHOS</a></li><li><a href="#location">LOCALIZAÇÃO E MARCAÇÕES</a></li><li><a href="#footer">CONTACTOS</a></li>
+</ul></nav></aside>
+<button id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
+<main>
+<section id="feature" class="section"><div class="title-text"><p class="eyebrow">A nossa diferença</p><h2>A experiência Feli & Amigos</h2><p>Um bom corte começa com atenção ao detalhe e termina num visual à tua medida.</p></div>
+<div class="feature-box"><div class="features">
+<h3>Atendimento personalizado</h3><div class="features-desc"><div class="features-icon">✂</div><div class="features-text"><p>Escutamos as tuas preferências e aconselhamos o corte que melhor combina contigo.</p></div></div>
+<h3>Marcações simples</h3><div class="features-desc"><div class="features-icon">✓</div><div class="features-text"><p>Escolhe o serviço e envia o teu pedido de marcação directamente pelo WhatsApp.</p></div></div>
+<h3>Qualidade e cuidado</h3><div class="features-desc"><div class="features-icon">★</div><div class="features-text"><p>Higiene, precisão nos acabamentos e conforto em cada visita.</p></div></div>
+</div><div class="features-img"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1000&q=85" alt="Barbeiro a cuidar do corte de um cliente" loading="lazy"></div></div></section>
+<section id="service" class="section"><div class="title-text"><p class="eyebrow">Os nossos serviços</p><h2>O cuidado que combina contigo</h2><p>Conhece os principais serviços da barbearia e consulta os preços mais abaixo.</p></div><div class="service-box">
+<article class="single-service"><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=1000&q=85" alt="Corte masculino" loading="lazy"><div class="overlay"></div><div class="service-desc"><h3>Corte clássico</h3><hr><p>Um corte intemporal, cuidado e adaptado ao teu estilo.</p></div></article>
+<article class="single-service"><img src="https://images.unsplash.com/photo-1622296089863-eb7fc530daa8?auto=format&fit=crop&w=1000&q=85" alt="Aparar e desenhar barba" loading="lazy"><div class="overlay"></div><div class="service-desc"><h3>Barba</h3><hr><p>Aparar, definir e aperfeiçoar com precisão.</p></div></article>
+<article class="single-service"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1000&q=85" alt="Corte degradê" loading="lazy"><div class="overlay"></div><div class="service-desc"><h3>Degradê / Fade</h3><hr><p>Transições suaves e acabamento moderno.</p></div></article>
+<article class="single-service"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1000&q=85" alt="Interior de barbearia" loading="lazy"><div class="overlay"></div><div class="service-desc"><h3>Corte + Barba</h3><hr><p>O conjunto completo para um visual cuidado.</p></div></article>
+</div></section>
+<section id="prices" class="section"><div class="title-text"><p class="eyebrow">Tabela de preços</p><h2>Serviços e valores</h2><p>Consulta os valores antes de marcar. Os preços abaixo são ilustrativos e ajustáveis à realidade de cada barbearia.</p></div>
+<div class="price-grid">
+<article class="price-card"><h3>Corte clássico</h3><p>Corte à tesoura ou máquina, com acabamento.</p><div class="price-line"><span>Desde</span><strong>12 €</strong></div></article>
+<article class="price-card"><h3>Degradê / Fade</h3><p>Degradê personalizado e acabamento detalhado.</p><div class="price-line"><span>Desde</span><strong>15 €</strong></div></article>
+<article class="price-card"><h3>Barba</h3><p>Aparar, alinhar contornos e finalizar.</p><div class="price-line"><span>Desde</span><strong>8 €</strong></div></article>
+<article class="price-card"><h3>Corte + Barba</h3><p>Combinação de corte e cuidado completo da barba.</p><div class="price-line"><span>Desde</span><strong>20 €</strong></div></article>
+<article class="price-card"><h3>Corte infantil</h3><p>Corte para crianças até aos 12 anos.</p><div class="price-line"><span>Desde</span><strong>10 €</strong></div></article>
+<article class="price-card"><h3>Acabamento / Contornos</h3><p>Limpeza de linhas, nuca e contornos.</p><div class="price-line"><span>Desde</span><strong>5 €</strong></div></article>
+</div><p class="price-note">Valores meramente demonstrativos. Confirmar preços, duração e disponibilidade directamente com a barbearia.</p></section>
+<section id="gallery" class="section"><div class="title-text"><p class="eyebrow">O nosso trabalho</p><h2>Galeria de cortes e estilos</h2><p>Uma selecção visual para conheceres o tipo de ambiente e resultados que podes encontrar.</p></div><div class="gallery-grid">
+<a href="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=1200&q=85" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=600&q=80" alt="Exemplo de corte masculino" loading="lazy"></a>
+<a href="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1200&q=85" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=600&q=80" alt="Exemplo de trabalho de barbeiro" loading="lazy"></a>
+<a href="https://images.unsplash.com/photo-1622296089863-eb7fc530daa8?auto=format&fit=crop&w=1200&q=85" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1622296089863-eb7fc530daa8?auto=format&fit=crop&w=600&q=80" alt="Exemplo de barba cuidada" loading="lazy"></a>
+<a href="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=85" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=600&q=80" alt="Ambiente de barbearia" loading="lazy"></a>
+</div><p class="price-note">Fotografias ilustrativas. Numa versão final, substituir por fotografias reais dos trabalhos da barbearia, com autorização.</p></section>
+<section id="testimonial" class="section"><div class="title-text"><p class="eyebrow">A experiência</p><h2>O que os clientes valorizam</h2><p>Um atendimento cuidado faz parte de um bom resultado.</p></div><div class="testimonial-row">
+<article class="testimonial-col"><div class="user"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&q=80" alt="" loading="lazy"><div class="user-info"><h4>Atendimento cuidado</h4><small>Experiência do cliente</small></div></div><p>Um bom profissional escuta o cliente, respeita a preferência e dedica atenção aos detalhes do corte.</p></article>
+<article class="testimonial-col"><div class="user"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=160&q=80" alt="" loading="lazy"><div class="user-info"><h4>Estilo personalizado</h4><small>Experiência do cliente</small></div></div><p>O resultado deve combinar com a personalidade de cada pessoa, sem perder o conforto e a naturalidade.</p></article>
+<article class="testimonial-col"><div class="user"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80" alt="" loading="lazy"><div class="user-info"><h4>Precisão no acabamento</h4><small>Experiência do cliente</small></div></div><p>São os pequenos detalhes, a higiene e o cuidado durante o serviço que tornam a experiência melhor.</p></article>
+</div><p class="testimonial-note">Testemunhos demonstrativos — substituir por avaliações reais e autorizadas.</p></section>
+<section id="location" class="section"><div class="title-text"><p class="eyebrow">Estamos à tua espera</p><h2>Localização e marcações</h2><p>Consulta a localização e envia o teu pedido de marcação sem sair do website.</p></div><div class="location-row">
+<div class="contact-panel"><h3>Marca o teu próximo corte</h3><p><strong>Morada:</strong><br>Lisboa, Portugal — morada a confirmar</p><p><strong>Horário:</strong><br>Segunda a sexta: 09h00–19h00<br>Sábado: 09h00–18h00<br>Domingo: Encerrado</p><p><strong>Telefone / WhatsApp:</strong><br>+351 910 000 000 (número fictício)</p><a class="cta" href="https://wa.me/351910000000?text=Ol%C3%A1%21%20Gostaria%20de%20marcar%20um%20servi%C3%A7o.%20Podem%20informar-me%20sobre%20a%20disponibilidade%3F" target="_blank" rel="noopener">Pedir marcação pelo WhatsApp</a></div>
+<iframe class="map-frame" title="Mapa demonstrativo de Lisboa" loading="lazy" src="https://www.google.com/maps?q=Lisboa%2C%20Portugal&output=embed" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+</div></section>
+</main>
+<footer id="footer"><div class="footer-row"><div class="footer-col"><h3>Feli & Amigos Barber Shop</h3><p>O teu estilo, a nossa assinatura. Cuidado, precisão e atendimento personalizado.</p><div class="socials"><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a><a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a></div></div>
+<div class="footer-col"><h3>Contactos e horário</h3><p>WhatsApp: +351 910 000 000 (fictício)</p><p>Lisboa, Portugal — morada a confirmar</p><p>Seg–Sex: 09h00–19h00 · Sáb: 09h00–18h00</p><p><a href="#location"><strong>Ver localização e marcar visita →</strong></a></p></div></div>
+<div class="footer-bottom"><span>© <span id="year"></span> Feli & Amigos Barber Shop. Todos os direitos reservados.</span><span>Demonstração desenvolvida por <strong>Fely e Amigos | Soluções Digitais</strong></span></div></footer>
+<a class="whatsapp-float" href="https://wa.me/351910000000?text=Ol%C3%A1%21%20Gostaria%20de%20marcar%20um%20servi%C3%A7o." target="_blank" rel="noopener" aria-label="Marcar pelo WhatsApp">WhatsApp</a>
+<script>
+const menuButton=document.getElementById('menuBtn'),sideNav=document.getElementById('sideNav');
+function toggleMenu(close=false){const open=close?false:!sideNav.classList.contains('open');sideNav.classList.toggle('open',open);menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');menuButton.textContent=open?'×':'☰'}
+menuButton.addEventListener('click',()=>toggleMenu());sideNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>toggleMenu(true)));document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(true)});document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body></html>
